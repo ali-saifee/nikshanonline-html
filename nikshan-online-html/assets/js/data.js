@@ -60,16 +60,76 @@ window.NIKSHAN = {
    "discount": 56,
    "rating": 4.3,
    "reviews": 331,
-   "tagline": "30W Stereo · RGB · 12hr Playback",
-   "image": "https://images.unsplash.com/photo-1589003077984-894e133dabab",
+   "tagline": "30W stereo · IPX6 · Up to 5 hours at 60% volume",
+   "image": "assets/images/product-gallery/boat-stone-1350-1.jpg",
    "tags": [
     "featured",
     "under999"
-   ]
+   ],
+   "detail": {
+    "specs": [["Output", "30W RMS"], ["Wireless range", "10 m"], ["Charging port", "USB-C"], ["Speaker pairing", "True Wireless Stereo with a second compatible speaker"]],
+    "gallery": [
+     {
+      "src": "assets/images/product-gallery/boat-stone-1350-1.jpg",
+      "label": "Blue speaker"
+     },
+     {
+      "src": "assets/images/product-gallery/boat-stone-1350-2.jpg",
+      "label": "Drivers and passive radiators"
+     },
+     {
+      "src": "assets/images/product-gallery/boat-stone-1350-3.jpg",
+      "label": "Carry strap and pairing"
+     }
+    ],
+    "features": [
+     {
+      "icon": "speaker",
+      "label": "Audio",
+      "value": "30W RMS stereo with passive radiators"
+     },
+     {
+      "icon": "battery",
+      "label": "Playback",
+      "value": "Up to 5 hours at 60% volume"
+     },
+     {
+      "icon": "droplets",
+      "label": "Water resistance",
+      "value": "IPX6 splash resistance"
+     },
+     {
+      "icon": "bluetooth",
+      "label": "Connections",
+      "value": "Bluetooth 5.0, AUX and TWS speaker pairing"
+     },
+     {
+      "icon": "battery-charging",
+      "label": "Charging",
+      "value": "Approximately 4.5 hours via USB-C"
+     }
+    ],
+    "source": "boAt product specifications",
+    "url": "https://www.boat-lifestyle.com/products/stone-1350"
+   }
   },
   {
    "slug": "apple-iphone-18-pro",
-   "name": "Apple iPhone 18 Pro (256GB) — Titanium",
+   "options": {
+  "finishes": {
+    "Burgundy": "assets/images/product-gallery/apple-iphone-18-pro-1.jpg",
+    "Black": "assets/images/product-gallery/iphone-18-pro-black.png",
+    "Glacier": "assets/images/product-gallery/iphone-18-pro-glacier.png",
+    "Silver": "assets/images/product-gallery/iphone-18-pro-silver.png"
+  },
+  "storagePrices": {
+    "256 GB": 134900,
+    "512 GB": 189900,
+    "1 TB": 239900,
+    "2 TB": 314900
+  }
+},
+   "name": "Apple iPhone 18 Pro (256GB)",
    "brand": "APPLE",
    "category": "Mobiles & Gadgets",
    "price": 134900,
@@ -77,12 +137,58 @@ window.NIKSHAN = {
    "discount": 7,
    "rating": 4.9,
    "reviews": 312,
-   "tagline": "A19 Pro chip · ProMotion · 5x Telephoto",
-   "image": "https://customer-assets-jt897jd0.emergentagent.net/job_nikshan-deals--554odrie/artifacts/d719c157e9879487_Screenshot%202026-11-21%20at%208.14.57%E2%80%AFPM.png",
+   "tagline": "A20 Pro · 6.3″ OLED · 48MP Pro Fusion cameras",
+   "image": "assets/images/product-gallery/apple-iphone-18-pro-1.jpg",
    "tags": [
     "featured",
     "premium"
-   ]
+   ],
+   "detail": {
+    "specs": [["Storage", "256GB"], ["Dimensions", "150 × 71.9 × 8.75 mm"], ["Weight", "211 g"], ["Connectivity", "USB-C, Wi-Fi 7, Bluetooth 6"]],
+    "gallery": [
+     {
+      "src": "assets/images/product-gallery/apple-iphone-18-pro-1.jpg",
+      "label": "Burgundy front and back"
+     },
+     {
+      "src": "assets/images/product-gallery/apple-iphone-18-pro-2.jpg",
+      "label": "Camera detail"
+     },
+     {
+      "src": "assets/images/product-gallery/apple-iphone-18-pro-3.jpg",
+      "label": "Finish comparison"
+     }
+    ],
+    "features": [
+     {
+      "icon": "cpu",
+      "label": "Processor",
+      "value": "A20 Pro with a 6-core CPU and 7-core GPU"
+     },
+     {
+      "icon": "smartphone",
+      "label": "Display",
+      "value": "6.3″ OLED, 2622 × 1206 pixels, adaptive refresh up to 120 Hz"
+     },
+     {
+      "icon": "camera",
+      "label": "Rear cameras",
+      "value": "48MP main, ultrawide and telephoto cameras"
+     },
+     {
+      "icon": "hard-drive",
+      "label": "Storage & build",
+      "value": "256GB storage in an aluminium unibody"
+     },
+     {
+      "icon": "battery",
+      "label": "Battery",
+      "value": "Up to 34 hours of video playback"
+     }
+    ],
+    "source": "Apple technical specifications",
+    "url": "https://www.apple.com/in/iphone-18-pro/specs/"
+   }
   },
   {
    "slug": "philips-hair-dryer",
@@ -236,12 +342,58 @@ window.NIKSHAN = {
    "discount": 15,
    "rating": 4.9,
    "reviews": 156,
-   "tagline": "M4 chip · Liquid Retina XDR · 24hr battery",
-   "image": "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9",
+   "tagline": "Apple M4 · 14.2″ Liquid Retina XDR · 512GB SSD",
+   "image": "assets/images/product-gallery/apple-macbook-pro-14-m4-1.jpg",
    "tags": [
     "featured",
     "premium"
-   ]
+   ],
+   "detail": {
+    "specs": [["Storage", "512GB SSD"], ["Display resolution", "3024 × 1964 at 254 ppi"], ["External displays", "Up to two external 6K displays at 60 Hz"], ["Camera", "12MP Center Stage camera"]],
+    "gallery": [
+     {
+      "src": "assets/images/product-gallery/apple-macbook-pro-14-m4-1.jpg",
+      "label": "Front view"
+     },
+     {
+      "src": "assets/images/product-gallery/apple-macbook-pro-14-m4-2.jpg",
+      "label": "Keyboard detail"
+     },
+     {
+      "src": "assets/images/product-gallery/apple-macbook-pro-14-m4-3.jpg",
+      "label": "Side profile"
+     }
+    ],
+    "features": [
+     {
+      "icon": "cpu",
+      "label": "Processor",
+      "value": "Apple M4 with 10 CPU cores and 10 GPU cores"
+     },
+     {
+      "icon": "laptop",
+      "label": "Display",
+      "value": "14.2″ Liquid Retina XDR, 3024 × 1964 pixels"
+     },
+     {
+      "icon": "hard-drive",
+      "label": "Storage",
+      "value": "512GB SSD"
+     },
+     {
+      "icon": "battery",
+      "label": "Battery",
+      "value": "Up to 24 hours of video streaming or 16 hours of wireless web use"
+     },
+     {
+      "icon": "plug",
+      "label": "Ports",
+      "value": "Three Thunderbolt 4 ports, HDMI, SDXC, MagSafe 3 and headphone jack"
+     }
+    ],
+    "source": "Apple technical specifications",
+    "url": "https://support.apple.com/en-in/121552"
+   }
   },
   {
    "slug": "panasonic-hair-straightener",
@@ -564,12 +716,58 @@ window.NIKSHAN = {
    "discount": 24,
    "rating": 4.8,
    "reviews": 64,
-   "tagline": "XR Processor · Dolby Vision · Acoustic Multi-Audio",
-   "image": "https://images.unsplash.com/photo-1593784991251-92ded75ea290",
+   "tagline": "Full Array LED · Cognitive Processor XR · Acoustic Multi-Audio",
+   "image": "assets/images/product-gallery/sony-bravia-75-4k-1.jpg",
    "tags": [
     "featured",
     "premium"
-   ]
+   ],
+   "detail": {
+    "specs": [["Reference model", "XR-75X90L"], ["Platform", "Google TV"], ["Resolution", "3840 × 2160"], ["Audio formats", "Dolby Atmos and DTS Digital Surround"]],
+    "gallery": [
+     {
+      "src": "assets/images/product-gallery/sony-bravia-75-4k-1.jpg",
+      "label": "Front view"
+     },
+     {
+      "src": "assets/images/product-gallery/sony-bravia-75-4k-2.jpg",
+      "label": "Angled view"
+     },
+     {
+      "src": "assets/images/product-gallery/sony-bravia-75-4k-3.jpg",
+      "label": "Rear connections"
+     }
+    ],
+    "features": [
+     {
+      "icon": "tv",
+      "label": "Reference model",
+      "value": "XR-75X90L, 75″ BRAVIA XR X90L series"
+     },
+     {
+      "icon": "monitor",
+      "label": "Display",
+      "value": "4K Full Array LED with local dimming and Dolby Vision"
+     },
+     {
+      "icon": "cpu",
+      "label": "Picture processor",
+      "value": "Cognitive Processor XR with XR Clear Image"
+     },
+     {
+      "icon": "volume-2",
+      "label": "Sound",
+      "value": "Two full-range drivers and two tweeters, 30W combined"
+     },
+     {
+      "icon": "plug",
+      "label": "Connections",
+      "value": "Four HDMI inputs and two USB ports"
+     }
+    ],
+    "source": "Sony XR-75X90L specifications",
+    "url": "https://www.sony.co.in/electronics/support/televisions-projectors-lcd-tvs-android-/xr-75x90l/specifications"
+   }
   },
   {
    "slug": "bosch-sms6ikw01i",
@@ -904,3 +1102,20 @@ window.NIKSHAN = {
   "PHILIPS"
  ]
 };
+
+/* Variant SKUs share a catalogue listing and remain individually addressable in the cart. */
+window.NIKSHAN.bySku = Object.fromEntries(window.NIKSHAN.products.map(p => [p.slug, p]));
+for (const base of window.NIKSHAN.products.filter(p => p.options)) {
+  for (const [finish, image] of Object.entries(base.options.finishes)) {
+    for (const [storage, price] of Object.entries(base.options.storagePrices)) {
+      const isBase = image === base.image && price === base.price;
+      const slug = isBase ? base.slug : [base.slug, finish.toLowerCase(), storage.replace(' ', '').toLowerCase()].join('-');
+      window.NIKSHAN.bySku[slug] = {
+        ...base, slug, baseSlug: base.slug, finish, storage, image, price,
+        mrp: price === base.price ? base.mrp : price,
+        discount: price === base.price ? base.discount : 0,
+        name: base.name.split(' (')[0] + ' (' + storage + ', ' + finish + ')'
+      };
+    }
+  }
+}

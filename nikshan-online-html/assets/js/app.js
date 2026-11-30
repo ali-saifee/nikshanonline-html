@@ -13,8 +13,9 @@
   const inr = (n) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n || 0);
   const icons = () => window.lucide && window.lucide.createIcons();
   const catHref = (name) => `shop.html?category=${encodeURIComponent(name)}`;
+  const productHref = (slug) => `product.html?slug=${encodeURIComponent(slug)}`;
   const discountOf = (p) => p.discount ?? Math.round(((p.mrp - p.price) / p.mrp) * 100);
-  const bySlug = Object.fromEntries(P.map((p) => [p.slug, p]));
+  const bySlug = D.bySku;
 
   function query({ category, brand, tag, search, sort = "popular", limit = 60 } = {}) {
     const s = (search || "").toLowerCase();
@@ -46,10 +47,13 @@
       try { return (JSON.parse(localStorage.getItem(CART_KEY)) || []).filter((i) => bySlug[i.slug]); } catch (e) { return []; }
     },
     save(items) { localStorage.setItem(CART_KEY, JSON.stringify(items)); renderCart(); },
-    add(slug, qty = 1) {
+    add(slugs) {
       const items = this.items();
-      const found = items.find((i) => i.slug === slug);
-      if (found) found.qty = Math.min(20, found.qty + qty); else items.push({ slug, qty });
+      for (const slug of slugs) {
+        const found = items.find(i => i.slug === slug);
+        if (found) found.qty = Math.min(20, found.qty + 1);
+        else items.push({slug, qty: 1});
+      }
       this.save(items);
     },
     update(slug, qty) {
@@ -66,6 +70,7 @@
 
   function renderCart() {
     const { lines, subtotal, count } = Cart.summary();
+    const productLink = slug => document.body.classList.contains("v2") ? "" : `href="${productHref(slug)}"`;
     const badge = $("#cart-count");
     if (badge) { badge.textContent = count; badge.classList.toggle("hidden", count === 0); }
     const title = $("#cart-title-count");
@@ -85,9 +90,9 @@
         <div class="flex-1 space-y-4 overflow-y-auto px-5 py-4">
           ${lines.map((l) => `
           <div class="flex gap-3" data-testid="cart-item-${esc(l.slug)}">
-            <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-slate-50 p-1.5"><img src="${esc(l.image)}" alt="${esc(l.name)}" class="h-full w-full object-contain"></div>
+            <a ${productLink(l.slug)} class="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-slate-50 p-1.5"><img src="${esc(l.image)}" alt="${esc(l.name)}" class="h-full w-full object-contain"></a>
             <div class="flex flex-1 flex-col">
-              <p class="line-clamp-2 text-sm font-semibold text-slate-800">${esc(l.name)}</p>
+              <p class="line-clamp-2 text-sm font-semibold text-slate-800"><a ${productLink(l.slug)}>${esc(l.name)}</a></p>
               <p class="text-xs text-slate-400">${esc(l.brand)}</p>
               <div class="mt-auto flex items-center justify-between">
                 <div class="flex items-center gap-1 rounded-full border border-gray-200">
@@ -126,8 +131,16 @@
     document.body.style.overflow = "";
   }
 
-  function checkout(btn) {
-    const { lines, subtotal } = Cart.summary();
+  function purchaseSlugs(primary, button) {
+    const extras = (button.dataset.extras || '').split(' ').filter(slug => Object.hasOwn(bySlug, slug));
+    return [...new Set([primary, ...extras])];
+  }
+
+  function checkout(btn, directSlugs) {
+    const { lines, subtotal } = directSlugs
+      ? { lines: directSlugs.map(slug => ({...bySlug[slug], qty: 1})),
+          subtotal: directSlugs.reduce((sum, slug) => sum + bySlug[slug].price, 0) }
+      : Cart.summary();
     if (!lines.length) return;
     btn.disabled = true;
     btn.innerHTML = `<i data-lucide="loader-circle" class="h-4 w-4 animate-spin"></i> Redirecting…`;
@@ -136,8 +149,9 @@
     const id = "demo_" + Date.now().toString(36);
     const orders = JSON.parse(localStorage.getItem("nikshan_orders") || "{}");
     orders[id] = { id, amount: subtotal, items: lines.map((l) => ({ slug: l.slug, qty: l.qty, price: l.price })), created: new Date().toISOString() };
+    if (directSlugs && btn.dataset.paymentPlan) orders[id].paymentPlan = JSON.parse(btn.dataset.paymentPlan);
     localStorage.setItem("nikshan_orders", JSON.stringify(orders));
-    localStorage.removeItem(CART_KEY);
+    if (!directSlugs) localStorage.removeItem(CART_KEY);
     setTimeout(() => { window.location.href = `success.html?session_id=${id}`; }, 700);
   }
 
@@ -147,15 +161,15 @@
     return `
     <div data-testid="product-card-${esc(p.slug)}" class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgb(15,23,42,0.10)]" style="animation: fade-up 0.5s ease-out ${index * 0.04}s both">
       ${d > 0 ? `<span class="absolute left-3 top-3 z-10 rounded-full bg-rose-600 px-2.5 py-1 text-xs font-bold text-white">-${d}%</span>` : ""}
-      <div class="relative aspect-square overflow-hidden bg-slate-50 p-5">
+      <a href="${productHref(p.slug)}" class="relative aspect-square overflow-hidden bg-slate-50 p-5">
         <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105">
-      </div>
+      </a>
       <div class="flex flex-1 flex-col gap-2 p-4 pt-3">
         <div class="flex items-center justify-between">
           <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">${esc(p.brand)}</span>
           <span class="flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700"><i data-lucide="star" class="h-3 w-3 fill-emerald-600 text-emerald-600"></i> ${p.rating}</span>
         </div>
-        <h3 class="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-slate-900">${esc(p.name)}</h3>
+        <h3 class="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-slate-900"><a href="${productHref(p.slug)}">${esc(p.name)}</a></h3>
         <p class="line-clamp-1 text-xs text-slate-500">${esc(p.tagline)}</p>
         <div class="mt-auto flex items-end justify-between pt-2">
           <div class="flex flex-col">
@@ -224,7 +238,7 @@
     $("#brand-track").innerHTML = brands.map((b) => `<a href="shop.html?brand=${encodeURIComponent(b)}" class="mx-6 flex shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white px-8 py-4 font-display text-xl font-black tracking-tight text-slate-400 transition-colors hover:text-slate-900">${esc(b)}</a>`).join("");
 
     $("#hero-steals").innerHTML = query({ tag: "under299", sort: "price_asc", limit: 4 }).map((p) => `
-      <a href="shop.html?tag=under299" data-testid="hero-steal-${esc(p.slug)}" class="group flex flex-col overflow-hidden rounded-2xl bg-white p-2 shadow-lg transition-transform hover:-translate-y-1">
+      <a href="${productHref(p.slug)}" data-testid="hero-steal-${esc(p.slug)}" class="group flex flex-col overflow-hidden rounded-2xl bg-white p-2 shadow-lg transition-transform hover:-translate-y-1">
         <div class="aspect-square overflow-hidden rounded-xl bg-slate-50"><img src="${esc(p.image)}" alt="${esc(p.name)}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"></div>
         <p class="mt-2 line-clamp-1 px-1 text-xs font-semibold text-slate-800">${esc(p.name)}</p>
         <p class="px-1 pb-1 font-display text-base font-black text-rose-600">${inr(p.price)}</p>
@@ -312,7 +326,7 @@
         <div class="mt-2 flex flex-wrap gap-2">${ci.brands.map((b) => `<a href="shop.html?brand=${encodeURIComponent(b)}" class="rounded-full border border-gray-200 px-3 py-1 text-[11px] font-bold tracking-widest text-slate-700 transition-colors hover:border-slate-900 hover:bg-slate-900 hover:text-white">${esc(b)}</a>`).join("")}</div>
         <p class="mt-5 text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Popular picks</p>
         <div class="mt-2 grid grid-cols-3 gap-3">${ci.top.map((p) => `
-          <a href="${catHref(c.name)}" class="group rounded-xl border border-gray-100 p-2 transition-shadow hover:shadow-md">
+          <a href="${document.body.classList.contains("v2") ? catHref(c.name) : productHref(p.slug)}" class="group rounded-xl border border-gray-100 p-2 transition-shadow hover:shadow-md">
             <div class="aspect-square overflow-hidden rounded-lg bg-slate-50"><img src="${esc(p.image)}" alt="${esc(p.name)}" class="h-full w-full object-contain transition-transform group-hover:scale-105"></div>
             <p class="mt-1.5 line-clamp-1 text-xs font-semibold text-slate-800">${esc(p.name)}</p>
           </a>`).join("")}</div>` : ""}
@@ -395,6 +409,10 @@
       $("#state-checking").classList.add("hidden");
       if (order) {
         $("#paid-text").textContent = `Thank you for shopping with Nikshan Online. We've received ${inr(order.amount)}.`;
+        if (order.paymentPlan) {
+          const plan = order.paymentPlan;
+          $("#paid-text").textContent = `Demo EMI order recorded. Estimated payment: ${inr(plan.monthly)}/month for ${plan.months} months. No payment was collected.`;
+        }
         $("#state-paid").classList.remove("hidden");
       } else {
         $("#state-failed").classList.remove("hidden");
@@ -407,9 +425,10 @@
     const add = e.target.closest("[data-add]");
     if (add) {
       const p = bySlug[add.dataset.add];
-      Cart.add(p.slug);
+      const slugs = purchaseSlugs(p.slug, add);
+      Cart.add(slugs);
       openCart();
-      toast(`${p.name.slice(0, 40)} added to cart`);
+      toast(slugs.length > 1 ? `${slugs.length} items added to cart` : `${p.name.slice(0, 40)} added to cart`);
       return;
     }
     const act = e.target.closest("[data-action]");
@@ -421,6 +440,7 @@
       if (a === "remove") Cart.remove(slug);
       if (a === "close-cart") closeCart();
       if (a === "checkout") checkout(act);
+      if (a === "buy-single" && Object.hasOwn(bySlug, slug)) checkout(act, purchaseSlugs(slug, act));
       return;
     }
     if (!e.target.closest("[data-pop]")) closePops();
