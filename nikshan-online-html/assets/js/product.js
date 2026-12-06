@@ -19,6 +19,7 @@
     }
     $('#pd-saved-list').showModal();
   });
+  const mobile = matchMedia('(max-width: 767px)');
   if (!product) {
     $('#product-missing').hidden = false;
     document.title = 'Product unavailable | Nikshan Online';
@@ -42,8 +43,16 @@
   brandLogo.alt = product.brand;
   brandLogo.addEventListener('error', () => put('#pd-brand', product.brand), {once: true});
   brandLogo.src = 'assets/images/brands/' + brandKey + (pngBrands.includes(brandKey) ? '.png' : '.svg');
-  $('#pd-brand').append(brandLogo);
-  put('#pd-name', product.name);
+  const brandName = document.createElement('span');
+  brandName.className = 'pd-brand-name';
+  brandName.textContent = product.brand;
+  brandName.setAttribute('aria-hidden', 'true');
+  $('#pd-brand').append(brandLogo, brandName);
+  function showProductName() {
+    put('#pd-name', product.name);
+    put('#pd-deal-product', product.name);
+  }
+  showProductName();
   document.querySelectorAll('[data-rating]').forEach(el => el.textContent = product.rating.toFixed(1));
   document.querySelectorAll('[data-review-count]').forEach(el => el.textContent = product.reviews.toLocaleString('en-IN') + ' reviews');
   $('.pd-stars').style.setProperty('--score', (product.rating / 5 * 100) + '%');
@@ -99,6 +108,7 @@
   const thumbs = $('#pd-thumbs');
   const lightbox = $('#pd-lightbox');
   const largeThumbs = $('#pd-large-thumbs');
+  const track = $('#pd-photo-track');
   let selectedPhoto = 0;
   let enlargedPhoto = 0;
   function markThumbnail(strip, index) {
@@ -123,8 +133,10 @@
   function selectPhoto(index) {
     selectedPhoto = index;
     $('#pd-photo').disabled = false;
-    image.alt = detail ? product.name + ' — ' + gallery[index].label : product.name;
-    image.src = gallery[index].src;
+    const photo = gallery[mobile.matches ? 0 : index];
+    image.alt = detail ? product.name + ' — ' + photo.label : product.name;
+    image.src = photo.src;
+    if (mobile.matches) track.scrollLeft = track.clientWidth * index;
     markThumbnail(thumbs, index);
   }
   function enlargePhoto(index) {
@@ -146,17 +158,50 @@
     enlargePhoto((enlargedPhoto + step + gallery.length) % gallery.length);
     largeThumbs.children[enlargedPhoto].focus();
   });
+  function arrangeGallery() {
+    const actions = $('.pd-tools');
+    const variants = $('#pd-variants');
+    // Move the existing controls so selections and event listeners survive a resize.
+    if (mobile.matches) {
+      $('.pd-stage').append(actions);
+      $('.pd-gallery').after(variants);
+      gallery.slice(1).forEach((photo, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'pd-swipe-photo';
+        button.setAttribute('aria-label', 'Enlarge ' + photo.label);
+        const img = new Image();
+        img.src = photo.src;
+        img.alt = photo.label;
+        button.append(img);
+        button.addEventListener('click', () => openGallery(i + 1));
+        track.append(button);
+      });
+    } else {
+      $('.pd-top-row').append(actions);
+      $('.pd-pay-options').before(variants);
+      track.querySelectorAll('.pd-swipe-photo').forEach(slide => slide.remove());
+    }
+    selectPhoto(selectedPhoto);
+  }
+  track.addEventListener('scroll', () => {
+    if (!mobile.matches || !track.clientWidth) return;
+    selectedPhoto = Math.max(0, Math.min(gallery.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+    markThumbnail(thumbs, selectedPhoto);
+  }, {passive: true});
   fillThumbnails(thumbs, selectPhoto);
+  arrangeGallery();
+  mobile.addEventListener('change', arrangeGallery);
   image.addEventListener('error', () => {
     if (gallery.length > 1 && image.getAttribute('src') === gallery[0].src) {
-      selectPhoto(1);
+      if (mobile.matches) $('#pd-photo').disabled = true;
+      else selectPhoto(1);
       return;
     }
     image.alt = 'Image unavailable for ' + product.name;
     $('#pd-photo').disabled = true;
   });
-  selectPhoto(0);
-  $('#pd-photo').addEventListener('click', () => openGallery(selectedPhoto));
+  $('#pd-photo').addEventListener('click', () => openGallery(mobile.matches ? 0 : selectedPhoto));
 
   $('#pd-add').dataset.add = slug;
   put('#order-name', product.name);
@@ -311,6 +356,7 @@
     put('#pd-destination', pin ? 'Delivery to ' + pin : 'Delivery location');
     put('#pd-pin-toggle', pin ? 'Change PIN' : 'Set PIN code');
     pinInput.value = pin;
+    $('#pd-pickup-contact').href = contactLink('store availability and pickup times', pin);
     $('#pd-delivery-contact').href = contactLink('delivery timing and setup options', pin);
     $('#pd-later-contact').href = contactLink('pay-later availability and repayment terms', pin);
   }
@@ -554,7 +600,7 @@
       put('#pd-capacity', next.storage);
       put('#variant-spec-storage', next.storage);
       put('#variant-build', next.storage + ' storage in an aluminium unibody');
-      put('#pd-name', next.name);
+      showProductName();
       put('#order-name', next.name);
       document.title = next.name + ' | Nikshan Online';
       $('meta[name="description"]').content = next.name + ' — ' + money.format(next.price) + ' at Nikshan.';

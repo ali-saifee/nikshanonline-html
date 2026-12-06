@@ -1,12 +1,6 @@
-// Use the same cart button and badge in both layouts.
+// Share the desktop catalogue between the desktop menu and the mobile drawer.
 (() => {
   const phone = matchMedia('(max-width: 767px)');
-  const cart = document.querySelector('#cart-button');
-  const desktopPosition = document.createComment('Header cart');
-  cart.before(desktopPosition);
-  const profileButton = document.querySelector('#mobile-profile-button');
-  const profile = document.querySelector('#mobile-profile');
-
   const categories = document.querySelector('#mobile-categories');
   const categoriesButton = document.querySelector('#mobile-categories-button');
   const desktopMenu = document.querySelector('#allcat-panel');
@@ -27,6 +21,20 @@
       categories.close();
     }
   });
+  phone.addEventListener('change', () => {
+    if (!phone.matches && categories.open) categories.close();
+  });
+})();
+
+// Use the same cart button and badge in both layouts.
+(() => {
+  const phone = matchMedia('(max-width: 767px)');
+  const profileButton = document.querySelector('#mobile-profile-button');
+  if (!profileButton) return;
+  const cart = document.querySelector('#cart-button');
+  const desktopPosition = document.createComment('Header cart');
+  cart.before(desktopPosition);
+  const profile = document.querySelector('#mobile-profile');
 
   function placeCart() {
     if (phone.matches) {
@@ -34,7 +42,6 @@
     } else {
       desktopPosition.after(cart);
       if (profile.open) profile.close();
-      if (categories.open) categories.close();
     }
   }
   placeCart();
