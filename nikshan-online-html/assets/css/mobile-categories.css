@@ -1,0 +1,42 @@
+/* The mobile drawer uses the desktop category list and detail view. */
+html:has(#mobile-categories[open]) { overflow: hidden; }
+#mobile-categories {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: #21192b;
+}
+#mobile-categories[open] { display: flex; flex-direction: column; }
+#mobile-categories::backdrop { background: #19112488; }
+.categories-heading { display: flex; align-items: center; justify-content: space-between; padding: max(8px,env(safe-area-inset-top)) 12px 8px 16px; border-bottom: 1px solid #ece8ee; }
+.categories-heading h2 { font-size: 1.25rem; font-weight: 750; }
+.categories-heading button { width: 44px; height: 44px; border-radius: 50%; color: #49305f; font: 1.7rem/1 system-ui; }
+#mobile-categories > .grid { grid-template-columns: minmax(94px,32%) minmax(0,1fr); flex: 1; min-height: 0; }
+#mobile-categories :is(#allcat-list,#allcat-detail) { overflow-y: auto; overscroll-behavior: contain; padding-bottom: max(12px,env(safe-area-inset-bottom)); }
+#mobile-categories #allcat-list { padding-inline: 5px; }
+#mobile-categories [data-idx] { display: block; padding: 8px 4px; text-align: center; font-size: .72rem; line-height: 1.25; }
+#mobile-categories [data-idx] > span:first-child { display: flex; flex-direction: column; gap: 4px; }
+#mobile-categories [data-idx] > span:last-child { font-size: .65rem; color: #626372; }
+#mobile-categories [aria-current=true] { color: #492b69; box-shadow: inset 3px 0 #583781; }
+#mobile-categories #allcat-detail { padding: 12px 10px; }
+#mobile-categories #allcat-detail > * { flex-shrink: 0; }
+#mobile-categories #allcat-detail > div:first-child { height: 118px; border-radius: 10px; }
+#mobile-categories #allcat-detail .absolute.bottom-4 { bottom: 10px; left: 10px; right: 6px; }
+#mobile-categories #allcat-detail .text-2xl { font-size: 1.05rem; line-height: 1.12; }
+#mobile-categories #allcat-detail .uppercase { font-size: .65rem; letter-spacing: .09em; }
+#mobile-categories #allcat-detail .grid { grid-template-columns: 1fr; gap: 6px; }
+#mobile-categories #allcat-detail .grid a { display: flex; align-items: center; gap: 8px; padding: 6px; }
+#mobile-categories #allcat-detail .aspect-square { flex: 0 0 40px; }
+#mobile-categories #allcat-detail .grid p { -webkit-line-clamp: 2; margin: 0; }
+#mobile-categories [data-testid="menu-cat-view-all"] { padding: 9px 12px; font-size: .78rem; line-height: 1.25; }
+@media (prefers-reduced-motion: no-preference) {
+  #mobile-categories[open] { animation: open-category-drawer .2s ease-out; }
+  @keyframes open-category-drawer { from { transform: translateX(100%); } to { transform: translateX(0); } }
+}

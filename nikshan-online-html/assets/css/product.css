@@ -21,6 +21,7 @@
 .pd-hero { display: grid; grid-template: "gallery heading" auto "gallery purchase" 1fr / minmax(0,1.12fr) minmax(0,1fr); gap: 0 clamp(24px,5vw,72px); align-items: start; }
 .pd-heading { grid-area: heading; padding-top: 8px; }
 .pd-brand { display: inline-flex; align-items: center; margin-bottom: 8px; color: var(--plum); }
+.pd-brand-name { display: none; }
 .pd-brand img { display: block; width: auto; height: 26px; max-width: 116px; object-fit: contain; object-position: left center; }
 #pd-name { font-size: clamp(1.35rem,2.1vw,1.9rem); line-height: 1.17; letter-spacing: -.03em; }
 .pd-score-link { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; margin-top: 8px; font-size: .86rem; color: var(--ink); }
@@ -104,12 +105,21 @@
   .pd { width: calc(100% - 32px); padding-bottom: 36px; }
   body:has(#product-content:not([hidden])) { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
   .pd-crumbs { font-size: .7rem; gap: 7px; }
-  .pd-hero { grid-template: "heading" auto "gallery" auto "purchase" auto / minmax(0,1fr); gap: 14px; }
-  .pd-heading { padding: 0; }
-  .pd-brand { margin-bottom: 4px; }
+  .pd-header-row { padding-block: 2px; gap: 8px; }
+  .pd-header-row [data-testid="logo-link"] img { max-width: 112px; }
+  .pd-header-row #cart-button { min-width: 44px; min-height: 44px; justify-content: center; padding: 8px 12px; }
+  .pd-top-row { padding-block: 2px; }
+  .pd-hero { grid-template: "gallery" auto "heading" auto "purchase" auto / minmax(0,1fr); gap: 14px; }
+  .pd-heading { display: flex; flex-direction: column; align-items: flex-start; padding: 0; }
+  #pd-name { order: -1; text-wrap: pretty; }
+  .pd-brand { margin: 5px 0 0; gap: 7px; min-height: 24px; }
+  .pd-brand img { height: 16px; max-width: 64px; }
+  .pd-brand-name { display: inline; color: var(--muted); font-size: .71rem; font-weight: 650; letter-spacing: .055em; }
   .pd-score-link { margin-top: 6px; }
-  .pd-stage { border-radius: 18px; }
-  #pd-photo { aspect-ratio: 1.45; max-height: 340px; padding: 0; }
+  .pd-stage { border-radius: 22px; border-color: #e8e2ec; background: radial-gradient(ellipse at 50% 40%,#fff 22%,#f7f4f9 72%,#ece6f1); }
+  #pd-photo { aspect-ratio: 1 / 1.02; max-height: min(62svh,480px); padding: 0; }
+  #pd-thumbs { justify-content: center; gap: 8px; margin-top: 8px; }
+  #pd-thumbs button { width: 50px; height: 44px; }
   .pd-purchase { margin: 0; padding: 0; border: 0; }
   #pd-highlights { margin: 12px 0 2px; }
   .pd-actions { position: fixed; z-index: 55; inset: auto 0 0; padding: 9px 12px max(9px,env(safe-area-inset-bottom)); background: white; border-top: 1px solid var(--line); }
@@ -270,4 +280,70 @@ label.pd-combo-row { cursor: pointer; }
   .pd-bank-grid { display: flex; overflow-x: auto; padding: 3px 1px 6px; scroll-snap-type: x proximity; }
   .pd-bank-grid article { flex: 0 0 85%; scroll-snap-align: start; }
   .pd-combo-row { gap: 6px; font-size: .75rem; }
+}
+
+.pd-pickup { margin-top: 12px; padding: 15px 16px; border: 1px solid #dbe8e0; border-radius: 16px; background: #f6faf7; }
+.pd-pickup-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pd .pd-pickup h2 { font-size: 1.06rem; letter-spacing: -.02em; }
+.pd-pickup-head span { padding: 2px 8px; border-radius: 20px; font-size: .68rem; font-weight: 750; color: #175d3c; background: #deefe4; }
+.pd-pickup p { margin: 6px 0 3px; font-size: .84rem; color: var(--muted); }
+.pd-pickup a { font-size: .82rem; font-weight: 650; color: var(--plum); text-decoration: underline; text-underline-offset: 3px; }
+/* Fold-out offer ticket */
+.pd .pd-deal-enquiry { border: 1px solid #dfd4e6; border-radius: 18px; background: #fcf9f5; box-shadow: 0 5px 16px #38204412; }
+.pd-deal-enquiry summary { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1fr) clamp(56px,16%,90px); align-items: center; gap: 10px; padding: 20px; overflow: hidden; border-radius: 17px; color: white; background: radial-gradient(ellipse at 95% 10%,#765378 0,transparent 58%),linear-gradient(110deg,#291833,#483052); list-style: none; }
+.pd-deal-enquiry summary::-webkit-details-marker { display: none; }
+.pd-deal-copy > strong { display: block; font: 630 clamp(1.5rem,2.4vw,2rem)/1.1 Outfit,system-ui,sans-serif; letter-spacing: -.035em; }
+.pd-deal-copy > span:not(.pd-deal-trigger) { display: block; margin-top: 6px; color: #f0e6f2; font-size: .84rem; font-weight: 450; line-height: 1.45; }
+.pd-deal-trigger { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 7px 13px; border-radius: 20px; background: #ffe6ad; color: #3c2145; font-size: .78rem; font-weight: 750; }
+.pd-deal-trigger i { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+.pd-deal-enquiry summary:hover .pd-deal-trigger { background: #fff2d2; }
+.pd-deal-open,.pd-deal-enquiry[open] .pd-deal-closed { display: none; }
+.pd-deal-enquiry[open] .pd-deal-open { display: inline; }
+.pd-deal-enquiry[open] .pd-deal-trigger i { transform: translateY(2px) rotate(225deg); }
+.pd-deal-enquiry[open] summary { border-radius: 17px 17px 0 0; }
+.pd-deal-art { position: relative; width: 100%; aspect-ratio: 1.5; transform: rotate(-13deg); }
+.pd-deal-art::before,.pd-deal-ticket { position: absolute; inset: 0; border-radius: 6px; }
+.pd-deal-art::before { content: ""; border: 1px solid #dfbd87; transform: translate(-4px,5px) rotate(-9deg); opacity: .8; }
+.pd-deal-ticket { display: grid; grid-template-columns: 72% 28%; align-items: center; color: #744e30; background: linear-gradient(135deg,#fff0c5,#d4a264 65%,#f5daa3); mask: radial-gradient(circle at left center,transparent 3px,#000 4px) left / 51% 100% no-repeat,radial-gradient(circle at right center,transparent 3px,#000 4px) right / 51% 100% no-repeat; }
+.pd-deal-ticket b { font: 400 clamp(22px,2.8vw,36px)/1 Georgia,serif; text-align: center; }
+.pd-deal-ticket::after { content: ""; height: 78%; border-left: 1px dashed #8f6f44; }
+#pd-deal-form { padding: 16px 20px 20px; }
+.pd-deal-fields input { background: white; }
+.pd-deal-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); gap: 10px; }
+.pd-deal-fields label { font-size: .8rem; font-weight: 650; }
+.pd-deal-fields input { display: block; width: 100%; min-height: 44px; border: 1px solid #bcb4c5; border-radius: 9px; padding: 8px 10px; margin-top: 4px; font-size: 1rem; font-weight: 400; }
+#pd-deal-form button { margin-top: 9px; }
+#pd-deal-status:not(:empty) { margin-top: 8px; font-size: .8rem; color: var(--muted); }
+.pd-deal-enquiry :is(summary,input,button) { scroll-margin-block: 155px 80px; }
+
+#mobile-categories-button { display: none; }
+.pd-header-row #cart-button > svg { width: 16px; height: 16px; }
+
+@media (max-width: 767px) {
+  .pd-header-row { min-height: 54px; gap: 6px; padding-inline: 10px; }
+  #mobile-categories-button { display: grid; place-items: center; width: 44px; height: 44px; }
+  .pd-header-row #cart-button { position: relative; background: transparent; color: #201c29; border-radius: 0; }
+  .pd-header-row #cart-button > svg { width: 22px; height: 22px; }
+  .pd-header-row #cart-count { top: 0; right: 0; height: 16px; min-width: 16px; padding: 0 3px; font-size: 10px; line-height: 16px; box-shadow: 0 0 0 1px white; }
+  .pd-header-row #cart-button > span:not(#cart-count),.pd-header-row #pd-wishlist span,.pd-header-row [data-testid=deals-link],.pd-top-row { display: none; }
+  .pd-header-row #pd-wishlist { justify-content: center; }
+  .pd-hero { grid-template: "gallery" auto "variants" auto "heading" auto "purchase" auto / minmax(0,1fr); row-gap: 0; }
+  .pd-gallery { margin-inline: -16px; }
+  .pd-stage { border: 0; border-radius: 0; background: radial-gradient(ellipse at center,#fff,#f5f3f6); }
+  #pd-photo-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0; scrollbar-width: none; }
+  #pd-photo-track::-webkit-scrollbar { display: none; }
+  #pd-photo-track > button { display: grid; place-items: center; flex: 0 0 100%; min-width: 0; width: 100%; overflow: hidden; aspect-ratio: 1 / 1.16; max-height: min(69svh,620px); padding: 0; scroll-snap-align: start; scroll-snap-stop: always; scroll-margin: 0; cursor: zoom-in; }
+  #pd-photo-track img { width: 100%; height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
+  /* The catalogue hero has white space baked into the source photo. */
+  #pd-image[src$="/apple-iphone-18-pro-1.jpg"] { transform: scale(1.42); }
+  .pd-stage .pd-tools { position: absolute; top: 12px; right: 12px; z-index: 2; flex-direction: column; gap: 6px; }
+  .pd-stage .pd-tools button { background: rgb(255 255 255 / 92%); box-shadow: 0 1px 5px #24132d16; border-radius: 14px; }
+  .pd-stage .pd-enlarge { display: none; }
+  #pd-thumbs { gap: 0; margin: 0; padding: 2px; }
+  #pd-thumbs button { display: grid; place-items: center; width: 26px; height: 28px; border: 0; background: transparent; }
+  #pd-thumbs button img { display: none; }
+  #pd-thumbs button::after { content: ""; height: 7px; width: 7px; border-radius: 50%; background: #c8c4cb; }
+  #pd-thumbs button[aria-pressed=true]::after { background: var(--plum); width: 10px; height: 10px; }
+  .pd-hero > #pd-variants { grid-area: variants; margin: 6px 0 14px; }
+  .pd-heading { padding: 10px 0; }
 }
