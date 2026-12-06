@@ -7,6 +7,7 @@
   <meta name="description" content="Buy the latest electronics and home appliances online at the best deals — No Cost EMI and free delivery across India.">
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/product.css">
+  <link rel="stylesheet" href="assets/css/mobile-categories.css" media="(max-width: 767px)">
 </head>
 <body>
 <div class="min-h-screen bg-white">
@@ -20,7 +21,8 @@
   </div>
 
   <div class="border-b border-gray-200 bg-white/85 backdrop-blur-xl">
-    <div class="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 md:px-6">
+    <div class="pd-header-row mx-auto flex max-w-7xl items-center gap-4 px-4 py-3 md:px-6">
+      <button type="button" id="mobile-categories-button" aria-label="Open all categories" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-categories"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <a href="index.html" data-testid="logo-link" class="flex shrink-0 items-center gap-0.5">
         <img src="assets/images/nikshan-logo.png" alt="Nikshan" width="1000" height="206" style="display: block; width: 156px; height: auto;">
       </a>
@@ -31,10 +33,10 @@
       </form>
       <div class="ml-auto flex items-center gap-2">
         <a href="shop.html?tag=featured" data-testid="deals-link" class="hidden rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-rose-600 sm:block">Deals</a>
-        <button id="pd-wishlist" aria-label="View wishlist" class="pd-saved-button"><i data-lucide="heart"></i><span class="hidden sm:inline">Wishlist</span></button>
+        <button id="pd-wishlist" aria-label="View wishlist" class="pd-saved-button"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8Z"/></svg><span class="hidden sm:inline">Wishlist</span></button>
         <button aria-label="Open cart" id="cart-button" data-testid="cart-button"
           class="relative flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-[transform,background-color] hover:bg-rose-600 hover:scale-105 active:scale-95">
-          <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h2.6l2.4 12h11.2l2.2-8.7H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
           <span class="hidden sm:inline">Cart</span>
           <span id="cart-count" data-testid="cart-count" class="absolute -right-1 -top-1 flex hidden h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-bold text-white ring-2 ring-white"></span>
         </button>
@@ -130,15 +132,15 @@
     </nav>
   </div>
 
-  <div class="border-b border-gray-200 bg-white px-4 py-2 md:hidden">
-    <form action="shop.html" method="get" class="relative">
-      <i data-lucide="search" class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
-      <input name="search" placeholder="Search products…"
-        class="w-full rounded-full border border-gray-200 bg-slate-50 py-2.5 pl-11 pr-4 text-sm outline-none focus:border-rose-400 focus:bg-white">
-    </form>
-  </div>
 </header>
 
+
+<dialog id="mobile-categories" aria-labelledby="mobile-categories-title">
+  <div class="categories-heading">
+    <h2 id="mobile-categories-title">All Categories</h2>
+    <form method="dialog"><button aria-label="Close categories" autofocus>&times;</button></form>
+  </div>
+</dialog>
 
 <main class="pd" id="product">
   <noscript>Enable JavaScript to view product details, or call Nikshan at +91 75589 22922.</noscript>
@@ -171,7 +173,9 @@
       </div>
       <section class="pd-gallery" aria-label="Product images">
         <div class="pd-stage">
-          <button id="pd-photo" aria-label="Enlarge product image"><img id="pd-image" fetchpriority="high" alt=""></button>
+          <div id="pd-photo-track">
+            <button id="pd-photo" aria-label="Enlarge product image"><img id="pd-image" fetchpriority="high" alt=""></button>
+          </div>
           <span class="pd-enlarge" aria-hidden="true"><i data-lucide="maximize-2"></i></span>
         </div>
         <div class="pd-thumbs" id="pd-thumbs" aria-label="Choose a product image" hidden></div>
@@ -225,12 +229,35 @@
             <li><i data-lucide="wrench"></i><div><b id="pd-install-title"></b><span id="pd-install-info"></span></div></li>
           </ul>
         </section>
+        <section class="pd-pickup" aria-labelledby="pickup-title">
+          <div class="pd-pickup-head"><h2 id="pickup-title">Pick up from Nikshan Stores</h2><span>FREE</span></div>
+          <p>Pick up from Nikshan Electronics Store at your convenience.</p>
+          <a id="pd-pickup-contact">Ask about pickup availability</a>
+        </section>
         <section id="pd-combo" aria-labelledby="combo-title" hidden>
           <h2 id="combo-title">Essential combo</h2>
           <div class="pd-combo-row pd-combo-base"><span aria-label="Included">✓</span><img id="combo-photo" alt=""><strong id="combo-name"></strong><b id="combo-price"></b></div>
           <div id="combo-options"></div>
           <div class="pd-combo-total" aria-live="polite"><span id="combo-count"></span><strong id="combo-total"></strong></div>
         </section>
+        <details class="pd-deal-enquiry">
+          <summary>
+            <span class="pd-deal-copy">
+              <strong>Exclusive deals</strong>
+              <span>Ask our team for a personal offer on <span id="pd-deal-product"></span>.</span>
+              <span class="pd-deal-trigger"><span class="pd-deal-closed">Enquire now</span><span class="pd-deal-open">Close enquiry</span><i aria-hidden="true"></i></span>
+            </span>
+            <span class="pd-deal-art" aria-hidden="true"><span class="pd-deal-ticket"><b>✦</b></span></span>
+          </summary>
+          <div id="pd-deal-form" role="group" aria-label="Callback enquiry">
+            <div class="pd-deal-fields">
+              <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+              <label>Mobile number<input name="mobile" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="10-digit mobile number"></label>
+            </div>
+            <p class="pd-note">Enter your name and mobile number. Our sales executive will call you with our best deal, tailored to you.</p>
+            <button class="pd-primary" type="button">Submit</button>
+          </div>
+        </details>
         <div class="pd-actions">
           <button class="pd-secondary" id="pd-add" aria-label="Add to cart" title="Add to cart"><i data-lucide="shopping-cart"></i></button>
           <button class="pd-secondary pd-two-line" id="pd-emi"><b>Buy with EMI</b><small id="emi-lowest"></small></button>
@@ -356,6 +383,7 @@
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script src="assets/js/data.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/home-mobile.js"></script>
 <script src="assets/js/product.js"></script>
 </body>
 </html>
